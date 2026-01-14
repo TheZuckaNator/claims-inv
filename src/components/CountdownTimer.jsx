@@ -11,14 +11,14 @@ function TimeUnit({ value, label }) {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.3 }}
       >
-        <div className="w-20 h-20 md:w-24 md:h-24 flex items-center justify-center rounded-xl bg-slate-dark/80 border border-white/5">
-          <span className="font-mono text-3xl md:text-4xl font-bold gradient-text">
+        <div className="w-20 h-20 md:w-24 md:h-24 flex items-center justify-center rounded-xl bg-mph-dark border-2 border-mph-green/30">
+          <span className="font-display text-4xl md:text-5xl text-mph-green text-glow-green">
             {String(value).padStart(2, '0')}
           </span>
         </div>
-        <div className="absolute inset-0 rounded-xl bg-neon-cyan/5 blur-xl -z-10" />
+        <div className="absolute inset-0 rounded-xl bg-mph-green/5 blur-xl -z-10" />
       </motion.div>
-      <span className="mt-2 text-xs md:text-sm text-ghost uppercase tracking-wider">
+      <span className="mt-2 text-xs md:text-sm text-ghost uppercase tracking-wider font-display">
         {label}
       </span>
     </div>
@@ -61,14 +61,14 @@ export function CountdownTimer({ targetTime, label = 'Time Remaining' }) {
 
   return (
     <div className="text-center">
-      <p className="text-ghost text-sm mb-4 uppercase tracking-wider">{label}</p>
+      <p className="text-ghost text-sm mb-4 uppercase tracking-widest font-display">{label}</p>
       <div className="flex items-center justify-center gap-3 md:gap-4">
         <TimeUnit value={timeLeft.days} label="Days" />
-        <span className="text-2xl text-ghost/50 mt-[-1.5rem]">:</span>
+        <span className="text-3xl text-mph-green/50 font-display mt-[-1.5rem]">:</span>
         <TimeUnit value={timeLeft.hours} label="Hours" />
-        <span className="text-2xl text-ghost/50 mt-[-1.5rem]">:</span>
+        <span className="text-3xl text-mph-green/50 font-display mt-[-1.5rem]">:</span>
         <TimeUnit value={timeLeft.minutes} label="Mins" />
-        <span className="text-2xl text-ghost/50 mt-[-1.5rem]">:</span>
+        <span className="text-3xl text-mph-green/50 font-display mt-[-1.5rem]">:</span>
         <TimeUnit value={timeLeft.seconds} label="Secs" />
       </div>
     </div>

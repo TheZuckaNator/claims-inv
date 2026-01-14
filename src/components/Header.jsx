@@ -15,7 +15,7 @@ export function Header({ address, chainId, onSwitchChain }) {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <div className="glass border-b border-white/5">
+      <div className="glass border-b border-mph-green/10">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
@@ -23,6 +23,7 @@ export function Header({ address, chainId, onSwitchChain }) {
               className="flex items-center gap-3"
               whileHover={{ scale: 1.02 }}
             >
+              {/* Rabbit silhouette logo */}
               <div className="relative">
                 <svg
                   viewBox="0 0 40 40"
@@ -30,25 +31,27 @@ export function Header({ address, chainId, onSwitchChain }) {
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <defs>
-                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#00ffd5" />
-                      <stop offset="100%" stopColor="#a855f7" />
-                    </linearGradient>
-                  </defs>
-                  <polygon
-                    points="20,4 36,36 4,36"
-                    fill="none"
-                    stroke="url(#logoGrad)"
-                    strokeWidth="2.5"
-                  />
-                  <circle cx="20" cy="22" r="5" fill="url(#logoGrad)" />
+                  {/* Rabbit ears */}
+                  <ellipse cx="14" cy="10" rx="4" ry="10" fill="#39FF14" />
+                  <ellipse cx="26" cy="10" rx="4" ry="10" fill="#39FF14" />
+                  {/* Rabbit head */}
+                  <circle cx="20" cy="24" r="12" fill="#39FF14" />
+                  {/* Eyes */}
+                  <circle cx="16" cy="22" r="2" fill="#0a0a0a" />
+                  <circle cx="24" cy="22" r="2" fill="#0a0a0a" />
+                  {/* Nose */}
+                  <ellipse cx="20" cy="27" rx="1.5" ry="1" fill="#0a0a0a" />
                 </svg>
-                <div className="absolute inset-0 blur-lg bg-neon-cyan/20 -z-10" />
+                <div className="absolute inset-0 blur-lg bg-mph-green/30 -z-10" />
               </div>
-              <span className="font-display font-semibold text-xl gradient-text">
-                TokenClaim
-              </span>
+              <div className="flex flex-col">
+                <span className="font-display text-2xl text-mph-green tracking-wider">
+                  HOOLIGAN
+                </span>
+                <span className="text-[10px] text-ghost uppercase tracking-[0.3em]">
+                  Claim Portal
+                </span>
+              </div>
             </motion.div>
 
             {/* Right side */}
@@ -57,11 +60,10 @@ export function Header({ address, chainId, onSwitchChain }) {
                 <>
                   {/* Chain selector */}
                   <motion.button
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-dark/50 border border-white/5 hover:border-neon-cyan/30 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-mph-dark border border-mph-green/20 hover:border-mph-green/50 transition-colors"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => {
-                      // Simple chain toggle for demo
                       const newChain = chainId === 11155111 ? 1 : 11155111;
                       onSwitchChain?.(newChain);
                     }}
@@ -70,29 +72,16 @@ export function Header({ address, chainId, onSwitchChain }) {
                     <span className="text-sm font-medium text-ghost">
                       {chainInfo.name}
                     </span>
-                    <svg
-                      className="w-4 h-4 text-ghost"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
                   </motion.button>
 
                   {/* Address display */}
                   <motion.div
-                    className="flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-dark/50 border border-white/5"
+                    className="flex items-center gap-3 px-4 py-2 rounded-lg bg-mph-dark border border-mph-green/20"
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                   >
-                    <div className="w-2 h-2 rounded-full bg-neon-cyan animate-pulse" />
-                    <span className="font-mono text-sm text-white/80">
+                    <div className="w-2 h-2 rounded-full bg-mph-green animate-pulse" />
+                    <span className="font-mono text-sm text-mph-green">
                       {shortenAddress(address)}
                     </span>
                   </motion.div>
@@ -100,7 +89,7 @@ export function Header({ address, chainId, onSwitchChain }) {
                   {/* Logout */}
                   <motion.button
                     onClick={logout}
-                    className="p-2 rounded-lg hover:bg-white/5 transition-colors text-ghost hover:text-white"
+                    className="p-2 rounded-lg hover:bg-mph-green/10 transition-colors text-ghost hover:text-mph-green"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     title="Disconnect"

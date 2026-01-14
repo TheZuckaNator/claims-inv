@@ -7,24 +7,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        'void': '#0a0a0f',
-        'obsidian': '#12121a',
-        'slate-dark': '#1a1a24',
-        'neon-cyan': '#00ffd5',
-        'neon-purple': '#a855f7',
-        'neon-pink': '#ec4899',
-        'ghost': '#64748b',
+        'mph-black': '#0a0a0a',
+        'mph-dark': '#111111',
+        'mph-gray': '#1a1a1a',
+        'mph-green': '#39FF14',
+        'mph-green-dark': '#2ed10f',
+        'mph-orange': '#FF6B00',
+        'mph-pink': '#FF2D92',
+        'mph-purple': '#9D4EDD',
+        'ghost': '#6b7280',
       },
       fontFamily: {
-        'display': ['Clash Display', 'system-ui', 'sans-serif'],
+        'display': ['Bebas Neue', 'Impact', 'sans-serif'],
+        'graffiti': ['Permanent Marker', 'cursive'],
         'mono': ['JetBrains Mono', 'Fira Code', 'monospace'],
-        'body': ['Satoshi', 'system-ui', 'sans-serif'],
+        'body': ['Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
         'float': 'float 6s ease-in-out infinite',
-        'shimmer': 'shimmer 2s linear infinite',
-        'gradient-x': 'gradient-x 3s ease infinite',
+        'glitch': 'glitch 0.3s ease-in-out infinite',
+        'drip': 'drip 2s ease-in-out infinite',
       },
       keyframes: {
         'pulse-glow': {
@@ -35,19 +38,20 @@ export default {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-20px)' },
         },
-        'shimmer': {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
+        'glitch': {
+          '0%, 100%': { transform: 'translate(0)' },
+          '20%': { transform: 'translate(-2px, 2px)' },
+          '40%': { transform: 'translate(-2px, -2px)' },
+          '60%': { transform: 'translate(2px, 2px)' },
+          '80%': { transform: 'translate(2px, -2px)' },
         },
-        'gradient-x': {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
+        'drip': {
+          '0%, 100%': { transform: 'scaleY(1)' },
+          '50%': { transform: 'scaleY(1.1)' },
         },
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(var(--tw-gradient-stops))',
-        'mesh-gradient': 'linear-gradient(135deg, #0a0a0f 0%, #1a1a24 50%, #0a0a0f 100%)',
       },
     },
   },

@@ -9,8 +9,8 @@ function StatItem({ label, value, delay = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
     >
-      <p className="text-ghost text-sm mb-1">{label}</p>
-      <p className="text-2xl font-mono font-semibold text-white">{value}</p>
+      <p className="text-ghost text-xs uppercase tracking-widest mb-1 font-display">{label}</p>
+      <p className="text-xl font-mono font-semibold text-mph-green">{value}</p>
     </motion.div>
   );
 }
@@ -21,8 +21,8 @@ export function Stats({ contractState, loading }) {
       <div className="flex justify-center gap-12 py-8">
         {[0, 1, 2].map((i) => (
           <div key={i} className="text-center">
-            <div className="h-4 w-20 bg-slate-dark/50 rounded animate-pulse mb-2" />
-            <div className="h-8 w-24 bg-slate-dark/50 rounded animate-pulse" />
+            <div className="h-4 w-20 bg-mph-dark rounded animate-pulse mb-2" />
+            <div className="h-8 w-24 bg-mph-dark rounded animate-pulse" />
           </div>
         ))}
       </div>
@@ -40,7 +40,7 @@ export function Stats({ contractState, loading }) {
 
   return (
     <motion.div
-      className="flex justify-center gap-8 md:gap-16 py-8"
+      className="flex justify-center gap-8 md:gap-16 py-8 border-t border-mph-green/10 mt-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -51,12 +51,12 @@ export function Stats({ contractState, loading }) {
         delay={0}
       />
       <StatItem
-        label="Claim Started"
+        label="Rebellion Started"
         value={formatDate(contractState.claimStartTime)}
         delay={0.1}
       />
       <StatItem
-        label="Claim Ends"
+        label="Rebellion Ends"
         value={formatDate(contractState.claimEndTime)}
         delay={0.2}
       />
